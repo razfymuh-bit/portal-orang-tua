@@ -922,6 +922,41 @@
     .dob-grid { gap: 6px; }
     .dob-select { padding: 11px 6px; font-size: 12.5px; }
   }
+
+  /* Tampilan Laporan Khusus PDBK / PPI (Pendidikan Inklusif) */
+  .pdbk-banner {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    border: 1.5px solid #93c5fd;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .pdbk-banner-title { font-size: 14.5px; font-weight: 900; color: #1e3a8a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pdbk-banner-desc { font-size: 12.5px; color: #334155; margin-top: 4px; line-height: 1.5; }
+  .pdbk-legend {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .pdbk-lvl-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .pdbk-aspek-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+  }
+  .pdbk-aspek-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 13px;
+  }
+  .pdbk-aspek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .pdbk-aspek-name { font-weight: 800; font-size: 13px; color: #0f172a; }
+  .pdbk-aspek-desc { font-size: 12.5px; color: #334155; line-height: 1.48; }
+  .pdbk-note-card {
+    background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+    border: 1.5px solid #86efac; border-radius: 14px; padding: 14px 16px; margin-top: 14px;
+  }
+  @media (max-width: 720px) {
+    .pdbk-aspek-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -1168,6 +1203,209 @@ let ACTIVE_LOCKS = {
   kelas_3a: [],
   kelas_3b: []
 };
+
+const PDBK_LEVELS = {"M":{"code":"M","label":"Mandiri","short":"Mandiri","desc":"Mampu menyelesaikan tugas secara mandiri sesuai kemampuan fungsionalnya.","color":"#15803d","bg":"#dcfce7","border":"#86efac"},"BM":{"code":"BM","label":"Bimbingan Minimal","short":"Bimb. Minimal","desc":"Mampu menyelesaikan tugas dengan arahan atau contoh singkat dari guru.","color":"#1d4ed8","bg":"#dbeafe","border":"#93c5fd"},"BP":{"code":"BP","label":"Bimbingan Penuh","short":"Bimb. Penuh","desc":"Memerlukan pendampingan langsung dan bertahap selama mengerjakan tugas.","color":"#b45309","bg":"#fef3c7","border":"#fcd34d"},"BB":{"code":"BB","label":"Mulai Mengenal","short":"Mulai Mengenal","desc":"Sedang dalam tahap pengenalan konsep dasar dan pembiasaan bersama guru.","color":"#7e22ce","bg":"#f3e8ff","border":"#d8b4fe"}};
+let ACTIVE_PDBK = {"updatedAt":"2026-12-08","students":{"3a_10":{"active":true,"program":"Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD","catatanWali":"Ananda BARRY ACHMAD ZAEN menunjukkan semangat dan kemauan belajar yang baik di Kelas 3A. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.","rekomendasiRumah":"Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.","aspek":[{"id":"komunikasi","nama":"Komunikasi & Interaksi Sosial","level":"BM","deskripsi":"Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."},{"id":"fokus","nama":"Fokus & Perhatian Belajar","level":"BP","deskripsi":"Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."},{"id":"motorik","nama":"Motorik Halus & Literasi Fungsional","level":"BM","deskripsi":"Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."},{"id":"mandiri","nama":"Kemandirian & Bina Diri","level":"M","deskripsi":"Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."}],"mapel":{"pp":{"level":"BM","deskripsi":"Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.","saran":"Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."},"bindo":{"level":"BM","deskripsi":"Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.","saran":"Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."},"mtk":{"level":"BP","deskripsi":"Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.","saran":"Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."},"ipas":{"level":"BM","deskripsi":"Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.","saran":"Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."},"seni":{"level":"M","deskripsi":"Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.","saran":"Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."},"bing":{"level":"BP","deskripsi":"Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.","saran":"Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."},"plbj":{"level":"BM","deskripsi":"Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.","saran":"Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."},"pai":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.","saran":"Terus biasakan doa harian dan akhlak mulia di rumah."},"pjok":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.","saran":"Ajak ananda bermain gerak ringan untuk melatih motorik kasar."}}},"3b_15":{"active":true,"program":"Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD","catatanWali":"Ananda MOCHAMMAD ALVINO menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.","rekomendasiRumah":"Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.","aspek":[{"id":"komunikasi","nama":"Komunikasi & Interaksi Sosial","level":"BM","deskripsi":"Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."},{"id":"fokus","nama":"Fokus & Perhatian Belajar","level":"BP","deskripsi":"Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."},{"id":"motorik","nama":"Motorik Halus & Literasi Fungsional","level":"BM","deskripsi":"Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."},{"id":"mandiri","nama":"Kemandirian & Bina Diri","level":"M","deskripsi":"Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."}],"mapel":{"pp":{"level":"BM","deskripsi":"Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.","saran":"Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."},"bindo":{"level":"BM","deskripsi":"Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.","saran":"Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."},"mtk":{"level":"BP","deskripsi":"Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.","saran":"Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."},"ipas":{"level":"BM","deskripsi":"Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.","saran":"Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."},"seni":{"level":"M","deskripsi":"Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.","saran":"Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."},"bing":{"level":"BP","deskripsi":"Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.","saran":"Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."},"plbj":{"level":"BM","deskripsi":"Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.","saran":"Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."},"pai":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.","saran":"Terus biasakan doa harian dan akhlak mulia di rumah."},"pjok":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.","saran":"Ajak ananda bermain gerak ringan untuk melatih motorik kasar."}}},"3b_16":{"active":true,"program":"Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD","catatanWali":"Ananda MUHAMMAD ALFARIZI menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.","rekomendasiRumah":"Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.","aspek":[{"id":"komunikasi","nama":"Komunikasi & Interaksi Sosial","level":"BM","deskripsi":"Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."},{"id":"fokus","nama":"Fokus & Perhatian Belajar","level":"BP","deskripsi":"Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."},{"id":"motorik","nama":"Motorik Halus & Literasi Fungsional","level":"BM","deskripsi":"Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."},{"id":"mandiri","nama":"Kemandirian & Bina Diri","level":"M","deskripsi":"Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."}],"mapel":{"pp":{"level":"BM","deskripsi":"Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.","saran":"Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."},"bindo":{"level":"BM","deskripsi":"Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.","saran":"Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."},"mtk":{"level":"BP","deskripsi":"Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.","saran":"Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."},"ipas":{"level":"BM","deskripsi":"Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.","saran":"Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."},"seni":{"level":"M","deskripsi":"Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.","saran":"Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."},"bing":{"level":"BP","deskripsi":"Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.","saran":"Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."},"plbj":{"level":"BM","deskripsi":"Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.","saran":"Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."},"pai":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.","saran":"Terus biasakan doa harian dan akhlak mulia di rumah."},"pjok":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.","saran":"Ajak ananda bermain gerak ringan untuk melatih motorik kasar."}}},"3b_20":{"active":true,"program":"Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD","catatanWali":"Ananda MUHAMMAD NABIL ARROFI menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.","rekomendasiRumah":"Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.","aspek":[{"id":"komunikasi","nama":"Komunikasi & Interaksi Sosial","level":"BM","deskripsi":"Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."},{"id":"fokus","nama":"Fokus & Perhatian Belajar","level":"BP","deskripsi":"Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."},{"id":"motorik","nama":"Motorik Halus & Literasi Fungsional","level":"BM","deskripsi":"Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."},{"id":"mandiri","nama":"Kemandirian & Bina Diri","level":"M","deskripsi":"Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."}],"mapel":{"pp":{"level":"BM","deskripsi":"Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.","saran":"Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."},"bindo":{"level":"BM","deskripsi":"Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.","saran":"Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."},"mtk":{"level":"BP","deskripsi":"Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.","saran":"Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."},"ipas":{"level":"BM","deskripsi":"Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.","saran":"Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."},"seni":{"level":"M","deskripsi":"Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.","saran":"Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."},"bing":{"level":"BP","deskripsi":"Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.","saran":"Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."},"plbj":{"level":"BM","deskripsi":"Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.","saran":"Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."},"pai":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.","saran":"Terus biasakan doa harian dan akhlak mulia di rumah."},"pjok":{"level":"WAIT","deskripsi":"Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.","saran":"Ajak ananda bermain gerak ringan untuk melatih motorik kasar."}}}}};
+
+async function loadPdbkData() {
+  let loaded = false;
+  try {
+    const apiResp = await fetch('https://api.github.com/repos/razfymuh-bit/portal-orang-tua/contents/pdbk.json?t=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (apiResp.ok) {
+      const meta = await apiResp.json();
+      if (meta && meta.content) {
+        const decoded = decodeURIComponent(escape(atob(meta.content.replace(/\s+/g, ''))));
+        const j = JSON.parse(decoded);
+        if (j && j.students) { ACTIVE_PDBK = j; loaded = true; }
+      }
+    }
+  } catch (e) {}
+  if (!loaded) {
+    try {
+      const resp = await fetch('./pdbk.json?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const j = await resp.json();
+        if (j && j.students) ACTIVE_PDBK = j;
+      }
+    } catch (e) {}
+  }
+}
+
+function getPdbkRecord(studentId) {
+  const rec = ACTIVE_PDBK && ACTIVE_PDBK.students && ACTIVE_PDBK.students[studentId];
+  return (rec && rec.active !== false) ? rec : null;
+}
+
+function pdbkLevelBadge(code) {
+  if (code === 'WAIT') {
+    return '<span class="pdbk-lvl-chip" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">⏳ Menunggu Guru Mapel</span>';
+  }
+  const lv = PDBK_LEVELS[code] || PDBK_LEVELS.BM;
+  return '<span class="pdbk-lvl-chip" style="background:' + lv.bg + ';color:' + lv.color + ';border-color:' + lv.border + ';">' + esc(lv.label) + '</span>';
+}
+
+function renderPdbkDashboard(st, pdbkRec, lockedSet) {
+  const aspects = Array.isArray(pdbkRec.aspek) ? pdbkRec.aspek : [];
+  const mapelMap = pdbkRec.mapel || {};
+
+  // Overall badge (warm, non-stigmatizing)
+  document.getElementById('stOverallBadge').innerHTML = `
+    <span class="badge" style="font-size:12.5px;padding:6px 14px;background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;">💙 Program Pembelajaran Individual (PDBK)</span>
+  `;
+
+  // Count level distribution across active (unlocked, non-WAIT) mapel
+  const counts = { M: 0, BM: 0, BP: 0, BB: 0 };
+  let assessedMapel = 0;
+  st.subjects.forEach(sub => {
+    if (lockedSet.has(sub.id)) return;
+    const m = mapelMap[sub.id];
+    if (m && m.level && counts[m.level] !== undefined) {
+      counts[m.level]++;
+      assessedMapel++;
+    }
+  });
+  const dominantKey = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || 'BM';
+  const dominantLv = PDBK_LEVELS[dominantKey] || PDBK_LEVELS.BM;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Jenis Layanan</div>
+      <div class="kpi-val" style="font-size:17px;color:#1d4ed8;">PPI Inklusif</div>
+      <div class="kpi-sub">Penilaian Individual PDBK</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Capaian Dominan</div>
+      <div class="kpi-val" style="font-size:17px;color:${dominantLv.color};">${esc(dominantLv.short)}</div>
+      <div class="kpi-sub">Berdasarkan kemampuan fungsional</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Mandiri / Bimb. Minimal</div>
+      <div class="kpi-val" style="color:#15803d;">${counts.M + counts.BM}<span style="font-size:14px;color:var(--muted)">/${assessedMapel}</span></div>
+      <div class="kpi-sub">Mata pelajaran adaptif</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Aspek Perkembangan</div>
+      <div class="kpi-val" style="color:#0284c7;">${aspects.length} Aspek</div>
+      <div class="kpi-sub">Komunikasi, Fokus, Motorik, Mandiri</div>
+    </div>
+  `;
+
+  const legendHtml = Object.values(PDBK_LEVELS).map(lv =>
+    `<span class="pdbk-lvl-chip" style="background:${lv.bg};color:${lv.color};border-color:${lv.border};" title="${esc(lv.desc)}">${esc(lv.code)}: ${esc(lv.label)}</span>`
+  ).join('');
+
+  const aspekHtml = `
+    <div class="pdbk-banner">
+      <div class="pdbk-banner-title">💙 ${esc(pdbkRec.program || 'Laporan Perkembangan Individual (PDBK / PPI)')}</div>
+      <div class="pdbk-banner-desc">
+        Penilaian untuk <strong>${esc(st.name)}</strong> menggunakan <strong>kriteria penilaian adaptif PDBK</strong> yang berfokus pada kemajuan individual dan tingkat kemandirian belajar ananda (bukan dibandingkan dengan KKTP reguler).
+      </div>
+      <div class="pdbk-legend">${legendHtml}</div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div style="font-weight:900;font-size:14.5px;color:#0f172a;margin-bottom:4px;">🌱 Perkembangan Kemandirian &amp; Perilaku Adaptif</div>
+      <div class="pdbk-aspek-grid">
+        ${aspects.map(a => `
+          <div class="pdbk-aspek-card">
+            <div class="pdbk-aspek-head">
+              <div class="pdbk-aspek-name">${esc(a.nama)}</div>
+              ${pdbkLevelBadge(a.level)}
+            </div>
+            <div class="pdbk-aspek-desc">${esc(a.deskripsi || '-')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div style="font-weight:900;font-size:14.5px;color:#0f172a;margin:14px 0 8px;">📚 Capaian Mata Pelajaran Adaptif (9 Mapel)</div>
+  `;
+
+  const mapelCardsHtml = st.subjects.map((sub, idx) => {
+    const isLocked = lockedSet.has(sub.id);
+    if (isLocked) {
+      return `
+        <div class="sub-item" id="subItem_${idx}" style="border:1.5px dashed #f59e0b;background:#fffbeb;">
+          <div class="sub-head" onclick="toggleSub(${idx})">
+            <div class="sub-left">
+              <div class="sub-icon" style="background:#fef3c7;color:#b45309;">🔒</div>
+              <div style="min-width:0;flex:1;">
+                <div class="sub-name">${esc(sub.name)}</div>
+                <div class="sub-info" style="color:#b45309;font-weight:700;">🔒 Sedang dikunci / ditinjau kembali oleh Pak Razfy</div>
+              </div>
+            </div>
+            <div class="sub-right">
+              <div><span class="badge b-warn">Sedang Ditinjau</span></div>
+              <span class="chev no-print">▼</span>
+            </div>
+          </div>
+          <div class="sub-detail">
+            <div style="padding:10px 12px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:12.5px;line-height:1.5;">
+              <strong>🔒 Informasi:</strong> Laporan perkembangan mata pelajaran <strong>${esc(sub.name)}</strong> sedang dikunci / ditinjau kembali oleh <strong>Pak Razfy</strong>.
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const m = mapelMap[sub.id] || {
+      level: (sub.id === 'pai' || sub.id === 'pjok') ? 'WAIT' : 'BM',
+      deskripsi: (sub.id === 'pai' || sub.id === 'pjok')
+        ? 'Menunggu laporan perkembangan adaptif dari guru mata pelajaran.'
+        : 'Ananda mengikuti kegiatan pembelajaran adaptif dengan baik sesuai kemampuannya.',
+      saran: 'Terus berikan dukungan dan apresiasi pada setiap proses belajar ananda di rumah.'
+    };
+    const isWait = m.level === 'WAIT';
+    const lv = PDBK_LEVELS[m.level] || PDBK_LEVELS.BM;
+
+    return `
+      <div class="sub-item open" id="subItem_${idx}" style="border-left:4px solid ${isWait ? '#94a3b8' : lv.color};">
+        <div class="sub-head" onclick="toggleSub(${idx})">
+          <div class="sub-left">
+            <div class="sub-icon" style="background:${sub.color}18;color:${sub.color};">${sub.icon}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="sub-name">${esc(sub.name)}</div>
+              <div class="sub-info" style="color:${isWait ? '#64748b' : lv.color};font-weight:700;">
+                ${isWait ? '⏳ Menunggu nilai / laporan dari guru mapel' : ('Tingkat Kemandirian: ' + esc(lv.label) + (m.nilaiAdaptif ? ' • Nilai Adaptif: ' + esc(m.nilaiAdaptif) : ''))}
+              </div>
+            </div>
+          </div>
+          <div class="sub-right">
+            <div>${pdbkLevelBadge(m.level)}</div>
+            <span class="chev no-print">▼</span>
+          </div>
+        </div>
+        <div class="sub-detail">
+          <div class="notes-row" style="margin-top:4px;">
+            <div class="note-box" style="background:#f8fafc;">
+              <h4 style="color:#1e3a8a;">🌟 Deskripsi Capaian Ananda</h4>
+              <div style="font-size:12.5px;color:#1e293b;line-height:1.5;">${esc(m.deskripsi || '-')}</div>
+            </div>
+            <div class="note-box" style="background:#f0fdf4;">
+              <h4 style="color:#15803d;">🏡 Pendampingan Ringan di Rumah</h4>
+              <div style="font-size:12.5px;color:#1e293b;line-height:1.5;">${esc(m.saran || '-')}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const noteCardHtml = `
+    <div class="pdbk-note-card">
+      <div style="font-weight:900;font-size:14px;color:#166534;margin-bottom:6px;">💌 Catatan Apresiasi &amp; Rekomendasi Wali Kelas (Pak Razfy)</div>
+      <div style="font-size:13px;color:#1e293b;line-height:1.55;margin-bottom:8px;">${esc(pdbkRec.catatanWali || '-')}</div>
+      ${pdbkRec.rekomendasiRumah ? `<div style="font-size:12.5px;color:#0f766e;background:#fff;border:1px solid #a7f3d0;border-radius:9px;padding:9px 11px;line-height:1.5;"><strong>🤝 Tips Pendampingan di Rumah:</strong> ${esc(pdbkRec.rekomendasiRumah)}</div>` : ''}
+    </div>`;
+
+  document.getElementById('subjectList').innerHTML = aspekHtml + mapelCardsHtml + noteCardHtml;
+
+  const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('printDateLine').innerHTML = `Jakarta Timur, ${todayStr}<br>Wali ${esc(st.className)}`;
+  document.title = `Laporan PDBK (PPI) - ${st.name} (${st.className})`;
+}
+
 let CURRENT_STUDENT = null;
 let QA_STATE = { subId: null, tab: 'analisis', filter: 'all', showSoalKeys: false };
 
@@ -1348,7 +1586,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     return showError('Tanggal Lahir tidak sesuai dengan data siswa. Silakan periksa kembali Tanggal, Bulan, dan Tahun lahir ananda.');
   }
 
-  await loadParentLocks();
+  await Promise.all([loadParentLocks(), loadPdbkData()]);
   if (ACTIVE_LOCKS.portalClosed) {
     return showError(ACTIVE_LOCKS.closedMessage || 'Portal Orang Tua sedang ditutup sementara oleh Wali Kelas.');
   }
@@ -1398,6 +1636,11 @@ function renderDashboard(st) {
   `;
 
   const lockedSet = getLockedSetForStudent(st);
+  const pdbkRec = getPdbkRecord(st.id);
+  if (pdbkRec) {
+    renderPdbkDashboard(st, pdbkRec, lockedSet);
+    return;
+  }
   const visibleSubjects = st.subjects.filter(s => !lockedSet.has(s.id));
   const gradedList = visibleSubjects.filter(s => s.graded && s.nilai !== null);
   const gradedSubs = gradedList.length;
@@ -1816,7 +2059,7 @@ document.addEventListener('keydown', (e) => {
 
 // Auto-restore session if already logged in during this tab session
 (async function init() {
-  await loadParentLocks();
+  await Promise.all([loadParentLocks(), loadPdbkData()]);
   const savedId = sessionStorage.getItem(SESSION_KEY);
   if (savedId) {
     const st = PARENT_DATA.find(s => s.id === savedId);
