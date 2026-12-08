@@ -1238,8 +1238,8 @@ let ACTIVE_LOCKS = {
   showSoal: true,
   showAnalisis: true,
   showKeys: true,
-  kelas_3a: [],
-  kelas_3b: []
+  kelas_3a: ['pjok'],
+  kelas_3b: ['pjok']
 };
 
 const PDBK_LEVELS = {"M":{"code":"M","label":"Mandiri","short":"Mandiri","desc":"Mampu menyelesaikan tugas secara mandiri sesuai kemampuan fungsionalnya.","color":"#15803d","bg":"#dcfce7","border":"#86efac"},"BM":{"code":"BM","label":"Bimbingan Minimal","short":"Bimb. Minimal","desc":"Mampu menyelesaikan tugas dengan arahan atau contoh singkat dari guru.","color":"#1d4ed8","bg":"#dbeafe","border":"#93c5fd"},"BP":{"code":"BP","label":"Bimbingan Penuh","short":"Bimb. Penuh","desc":"Memerlukan pendampingan langsung dan bertahap selama mengerjakan tugas.","color":"#b45309","bg":"#fef3c7","border":"#fcd34d"},"BB":{"code":"BB","label":"Mulai Mengenal","short":"Mulai Mengenal","desc":"Sedang dalam tahap pengenalan konsep dasar dan pembiasaan bersama guru.","color":"#7e22ce","bg":"#f3e8ff","border":"#d8b4fe"}};
@@ -1419,6 +1419,36 @@ function renderPdbkDashboard(st, pdbkRec, lockedSet) {
   const mapelCardsHtml = st.subjects.map((sub, idx) => {
     const isLocked = lockedSet.has(sub.id);
     if (isLocked) {
+      if (sub.id === 'pjok' || sub.id === 'pai') {
+        return `
+        <div class="sub-item open" id="subItem_${idx}" style="border-left:4px solid #94a3b8;">
+          <div class="sub-head" onclick="toggleSub(${idx})">
+            <div class="sub-left">
+              <div class="sub-icon" style="background:${sub.color}18;color:${sub.color};">${sub.icon}</div>
+              <div style="min-width:0;flex:1;">
+                <div class="sub-name">${esc(sub.name)}</div>
+                <div class="sub-info" style="color:#64748b;font-weight:700;">⏳ Menunggu nilai / laporan dari guru mapel</div>
+              </div>
+            </div>
+            <div class="sub-right">
+              <div>${pdbkLevelBadge('WAIT')}</div>
+              <span class="chev no-print">▼</span>
+            </div>
+          </div>
+          <div class="sub-detail">
+            <div class="notes-row" style="margin-top:4px;">
+              <div class="note-box" style="background:#f8fafc;">
+                <h4 style="color:#1e3a8a;">🌟 Deskripsi Capaian Ananda</h4>
+                <div style="color:#334155;line-height:1.6;">Menunggu laporan perkembangan adaptif dari guru mata pelajaran ${esc(sub.name)}.</div>
+              </div>
+              <div class="note-box" style="background:#eff6ff;">
+                <h4 style="color:#1d4ed8;">🏡 Saran Pendampingan di Rumah</h4>
+                <div style="color:#334155;line-height:1.6;">${sub.id === 'pjok' ? 'Ajak ananda bermain gerak ringan untuk melatih motorik kasar.' : 'Terus biasakan doa harian dan akhlak mulia di rumah.'}</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }
       return `
         <div class="sub-item" id="subItem_${idx}" style="border:1.5px dashed #f59e0b;background:#fffbeb;">
           <div class="sub-head" onclick="toggleSub(${idx})">
@@ -1567,7 +1597,7 @@ async function loadParentLocks() {
     kelas_3a: [],
     kelas_3b: []
   };
-  let loadedFromRemote = false;
+  let loadedAny = false;
   // 1. Try GitHub API first for instant zero-cache updates (< 1 second after teacher clicks toggle!)
   try {
     const apiResp = await fetch('https://api.github.com/repos/razfymuh-bit/portal-orang-tua/contents/locks.json?t=' + Date.now(), {
@@ -1580,19 +1610,24 @@ async function loadParentLocks() {
         const decoded = decodeURIComponent(escape(atob(meta.content.replace(/\s+/g, ''))));
         const j = JSON.parse(decoded);
         mergeLocks(j, true);
-        loadedFromRemote = true;
+        loadedAny = true;
       }
     }
   } catch (e) {}
   // 2. Fallback to static ./locks.json (works offline/local & if GitHub API rate-limited)
-  if (!loadedFromRemote) {
+  if (!loadedAny) {
     try {
       const resp = await fetch('./locks.json?t=' + Date.now(), { cache: 'no-store' });
       if (resp.ok) {
         const j = await resp.json();
         mergeLocks(j, true);
+        loadedAny = true;
       }
     } catch (e) {}
+  }
+  // 2b. Offline/file:// fallback if neither GitHub API nor ./locks.json could be fetched
+  if (!loadedAny) {
+    mergeLocks({ kelas_3a: ['pjok'], kelas_3b: ['pjok'] }, false);
   }
   // 3. Apply any Smart URL (?k=...) restrictions on top
   const qLocks = parseLocksFromQuery();
@@ -1773,6 +1808,34 @@ function renderDashboard(st) {
   document.getElementById('subjectList').innerHTML = st.subjects.map((sub, idx) => {
     const isLocked = lockedSet.has(sub.id);
     if (isLocked) {
+      if (sub.id === 'pjok' || sub.id === 'pai') {
+        return `
+          <div class="sub-item" id="subItem_${idx}">
+            <div class="sub-head" onclick="toggleSub(${idx})">
+              <div class="sub-left">
+                <div class="sub-icon" style="background:${sub.color}18;color:${sub.color};">${sub.icon}</div>
+                <div style="min-width:0;flex:1;">
+                  <div class="sub-name">${esc(sub.name)}</div>
+                  <div class="sub-info" style="color:#475569;font-weight:700;">⏳ Menunggu nilai dari guru mapel</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:0%;background:#cbd5e1;"></div></div>
+                </div>
+              </div>
+              <div class="sub-right">
+                <div>
+                  <div class="score-big" style="color:var(--muted)">-</div>
+                  <div style="text-align:right;margin-top:2px;"><span class="badge b-gray">⏳ Menunggu Guru Mapel</span></div>
+                </div>
+                <span class="chev no-print">▼</span>
+              </div>
+            </div>
+            <div class="sub-detail">
+              <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-size:12.5px;line-height:1.5;">
+                <strong>⏳ Menunggu Nilai dari Guru Mapel:</strong> Nilai PSAS mata pelajaran <strong>${esc(sub.name)}</strong> belum tersedia karena sedang menunggu penyerahan nilai dari guru mata pelajaran. Nilai akan segera ditampilkan setelah diterima oleh Wali Kelas (<strong>Pak Razfy</strong>).
+              </div>
+            </div>
+          </div>
+        `;
+      }
       return `
         <div class="sub-item" id="subItem_${idx}" style="border:1.5px dashed #f59e0b;background:#fffbeb;">
           <div class="sub-head" onclick="toggleSub(${idx})">
