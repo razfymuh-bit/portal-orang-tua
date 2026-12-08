@@ -835,6 +835,66 @@
     .qa-modal-head h3 { font-size: 15px; }
   }
 
+  /* Pilihan Kelas 3A / 3B & Dropdown Nama Siswa */
+  .cls-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .cls-pick-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .cls-pick-btn:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .cls-pick-btn.active {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    border-color: #1d4ed8;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(37,99,235,0.28);
+  }
+  .cls-pick-btn.cls-3b.active {
+    background: linear-gradient(135deg, #047857, #059669);
+    border-color: #047857;
+    box-shadow: 0 5px 14px rgba(5,150,105,0.28);
+  }
+  .stu-select {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .stu-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+  }
+  .stu-select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+  }
+
   /* Dropdown Tanggal Lahir Login */
   .dob-grid {
     display: grid;
@@ -923,10 +983,18 @@
 
     <form id="loginForm" autocomplete="off">
       <div class="form-group">
-        <label for="inpName">Nama Lengkap Siswa</label>
-        <div class="input-wrap">
-          <input type="text" id="inpName" placeholder="Contoh: Adelia Faranisa Azni" required />
+        <label>Pilih Kelas</label>
+        <div class="cls-toggle-grid" role="group" aria-label="Pilih Kelas">
+          <button type="button" class="cls-pick-btn" id="btnPick3A" onclick="selectLoginClass('Kelas 3A')">🏫 Kelas 3A</button>
+          <button type="button" class="cls-pick-btn cls-3b" id="btnPick3B" onclick="selectLoginClass('Kelas 3B')">🏫 Kelas 3B</button>
         </div>
+        <input type="hidden" id="inpClass" value="" />
+      </div>
+      <div class="form-group">
+        <label for="inpStudentId">Pilih Nama Siswa</label>
+        <select id="inpStudentId" class="stu-select" disabled required>
+          <option value="">-- Pilih Kelas 3A atau 3B terlebih dahulu --</option>
+        </select>
       </div>
       <div class="form-group">
         <label for="inpDobDay">Password (Tanggal Lahir Siswa)</label>
@@ -950,8 +1018,9 @@
 
     <div class="login-hint">
       <strong>Petunjuk Masuk:</strong><br>
-      • Ketik <strong>Nama Lengkap</strong> siswa sesuai daftar absen kelas (huruf besar/kecil tidak berpengaruh).<br>
-      • Password menggunakan <strong>Tanggal Lahir Siswa</strong> (pilih <em>Tanggal, Bulan, dan Tahun</em> lahir ananda).<br>
+      • Pilih <strong>Kelas 3A</strong> atau <strong>Kelas 3B</strong> terlebih dahulu.<br>
+      • Pilih <strong>Nama Siswa</strong> dari daftar dropdown sesuai kelas.<br>
+      • Pilih <strong>Tanggal, Bulan, dan Tahun Lahir</strong> ananda sebagai password.<br>
       • Jika tanggal lahir belum cocok atau terkendala login, silakan hubungi Wali Kelas (<strong>Pak Razfy</strong>).
     </div>
   </div>
@@ -1162,21 +1231,44 @@ function clearError() {
   el.style.display = 'none';
 }
 
+function selectLoginClass(clsName) {
+  clearError();
+  document.getElementById('inpClass').value = clsName;
+  document.getElementById('btnPick3A').classList.toggle('active', clsName === 'Kelas 3A');
+  document.getElementById('btnPick3B').classList.toggle('active', clsName === 'Kelas 3B');
+
+  const sel = document.getElementById('inpStudentId');
+  const list = PARENT_DATA
+    .filter(s => s.className === clsName)
+    .sort((a, b) => (a.absen || 0) - (b.absen || 0) || a.name.localeCompare(b.name, 'id'));
+
+  sel.disabled = false;
+  sel.innerHTML = '<option value="">-- Pilih Nama Siswa (' + esc(clsName) + ') --</option>' +
+    list.map(s => '<option value="' + esc(s.id) + '">' + String(s.absen).padStart(2, '0') + '. ' + esc(s.name) + '</option>').join('');
+}
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   clearError();
-  const rawName = normName(document.getElementById('inpName').value);
+  const pickedClass = document.getElementById('inpClass').value;
+  const pickedId = document.getElementById('inpStudentId').value;
   const dobDay = document.getElementById('inpDobDay').value;
   const dobMonth = document.getElementById('inpDobMonth').value;
   const dobYear = document.getElementById('inpDobYear').value;
 
-  if (!rawName || !dobDay || !dobMonth || !dobYear) {
-    return showError('Harap isi Nama Lengkap Siswa serta pilih Tanggal, Bulan, dan Tahun Lahir.');
+  if (!pickedClass) {
+    return showError('Harap pilih Kelas 3A atau Kelas 3B terlebih dahulu.');
+  }
+  if (!pickedId) {
+    return showError('Harap pilih Nama Siswa dari daftar dropdown.');
+  }
+  if (!dobDay || !dobMonth || !dobYear) {
+    return showError('Harap pilih Tanggal, Bulan, dan Tahun Lahir siswa.');
   }
 
-  const found = PARENT_DATA.find(s => normName(s.name) === rawName);
+  const found = PARENT_DATA.find(s => s.id === pickedId && s.className === pickedClass);
   if (!found) {
-    return showError('Nama siswa tidak ditemukan. Pastikan ejaan sesuai nama lengkap di daftar absen.');
+    return showError('Data siswa tidak ditemukan. Silakan pilih ulang kelas dan nama siswa.');
   }
   if (!found.dob) {
     return showError('Tanggal lahir untuk siswa ini belum terdaftar di sistem. Silakan hubungi Pak Razfy.');
@@ -1195,6 +1287,7 @@ function logoutParent() {
   sessionStorage.removeItem(SESSION_KEY);
   document.getElementById('dashboardView').style.display = 'none';
   document.getElementById('loginView').style.display = 'flex';
+  document.getElementById('inpStudentId').value = '';
   document.getElementById('inpDobDay').value = '';
   document.getElementById('inpDobMonth').value = '';
   document.getElementById('inpDobYear').value = '';
