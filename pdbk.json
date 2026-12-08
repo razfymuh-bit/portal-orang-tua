@@ -78,46 +78,6 @@
           "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
           "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
         }
-      },
-      "calistung": {
-        "baca": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Ananda BARRY ACHMAD ZAEN mulai lancar membaca suku kata dan kata sederhana (2–3 suku kata) dengan arahan ringan serta bantuan gambar.",
-          "latihanRumah": "Latih membaca 5–10 kata bergambar atau 2 kalimat pendek setiap malam selama 10 menit sambil memberi pujian."
-        },
-        "tulis": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Mampu menyalin huruf, kata sederhana, dan menuliskan namanya sendiri dengan rapi apabila diberi contoh tulisan yang jelas.",
-          "latihanRumah": "Biasakan menyalin 3–5 kata benda di sekitar rumah di buku bergaris dengan posisi duduk dan pegang pensil yang nyaman."
-        },
-        "hitung": {
-          "stage": 3,
-          "level": "BP",
-          "catatan": "Mengenal bilangan dasar dan mulai mampu menjumlahkan serta mengurangkan bilangan kecil menggunakan benda konkret atau jari.",
-          "latihanRumah": "Ajak berhitung santai memakai benda nyata (kelereng, buah, stik es krim, atau uang mainan) untuk penjumlahan 1–20."
-        },
-        "logs": [
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Membaca",
-            "materi": "Membaca kata sederhana 2 suku kata bergambar",
-            "hasil": "Mampu mengeja dan membaca dengan arahan singkat; antusias mencoba."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Menulis",
-            "materi": "Menyalin nama lengkap dan 5 kata benda",
-            "hasil": "Tulisan cukup terbaca, perlu pengingat spasi antar kata."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Berhitung",
-            "materi": "Penjumlahan 1–20 menggunakan benda konkret",
-            "hasil": "Berhasil menyelesaikan soal bertahap bersama pendampingan guru."
-          }
-        ]
       }
     },
     "3b_15": {
@@ -197,46 +157,6 @@
           "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
           "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
         }
-      },
-      "calistung": {
-        "baca": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Ananda MOCHAMMAD ALVINO mulai lancar membaca suku kata dan kata sederhana (2–3 suku kata) dengan arahan ringan serta bantuan gambar.",
-          "latihanRumah": "Latih membaca 5–10 kata bergambar atau 2 kalimat pendek setiap malam selama 10 menit sambil memberi pujian."
-        },
-        "tulis": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Mampu menyalin huruf, kata sederhana, dan menuliskan namanya sendiri dengan rapi apabila diberi contoh tulisan yang jelas.",
-          "latihanRumah": "Biasakan menyalin 3–5 kata benda di sekitar rumah di buku bergaris dengan posisi duduk dan pegang pensil yang nyaman."
-        },
-        "hitung": {
-          "stage": 3,
-          "level": "BP",
-          "catatan": "Mengenal bilangan dasar dan mulai mampu menjumlahkan serta mengurangkan bilangan kecil menggunakan benda konkret atau jari.",
-          "latihanRumah": "Ajak berhitung santai memakai benda nyata (kelereng, buah, stik es krim, atau uang mainan) untuk penjumlahan 1–20."
-        },
-        "logs": [
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Membaca",
-            "materi": "Membaca kata sederhana 2 suku kata bergambar",
-            "hasil": "Mampu mengeja dan membaca dengan arahan singkat; antusias mencoba."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Menulis",
-            "materi": "Menyalin nama lengkap dan 5 kata benda",
-            "hasil": "Tulisan cukup terbaca, perlu pengingat spasi antar kata."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Berhitung",
-            "materi": "Penjumlahan 1–20 menggunakan benda konkret",
-            "hasil": "Berhasil menyelesaikan soal bertahap bersama pendampingan guru."
-          }
-        ]
       }
     },
     "3b_16": {
@@ -248,7 +168,7 @@
         {
           "id": "komunikasi",
           "nama": "Komunikasi & Interaksi Sosial",
-          "level": "BM",
+          "level": "BP",
           "deskripsi": "Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."
         },
         {
@@ -316,46 +236,6 @@
           "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
           "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
         }
-      },
-      "calistung": {
-        "baca": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Ananda MUHAMMAD ALFARIZI mulai lancar membaca suku kata dan kata sederhana (2–3 suku kata) dengan arahan ringan serta bantuan gambar.",
-          "latihanRumah": "Latih membaca 5–10 kata bergambar atau 2 kalimat pendek setiap malam selama 10 menit sambil memberi pujian."
-        },
-        "tulis": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Mampu menyalin huruf, kata sederhana, dan menuliskan namanya sendiri dengan rapi apabila diberi contoh tulisan yang jelas.",
-          "latihanRumah": "Biasakan menyalin 3–5 kata benda di sekitar rumah di buku bergaris dengan posisi duduk dan pegang pensil yang nyaman."
-        },
-        "hitung": {
-          "stage": 3,
-          "level": "BP",
-          "catatan": "Mengenal bilangan dasar dan mulai mampu menjumlahkan serta mengurangkan bilangan kecil menggunakan benda konkret atau jari.",
-          "latihanRumah": "Ajak berhitung santai memakai benda nyata (kelereng, buah, stik es krim, atau uang mainan) untuk penjumlahan 1–20."
-        },
-        "logs": [
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Membaca",
-            "materi": "Membaca kata sederhana 2 suku kata bergambar",
-            "hasil": "Mampu mengeja dan membaca dengan arahan singkat; antusias mencoba."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Menulis",
-            "materi": "Menyalin nama lengkap dan 5 kata benda",
-            "hasil": "Tulisan cukup terbaca, perlu pengingat spasi antar kata."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Berhitung",
-            "materi": "Penjumlahan 1–20 menggunakan benda konkret",
-            "hasil": "Berhasil menyelesaikan soal bertahap bersama pendampingan guru."
-          }
-        ]
       }
     },
     "3b_20": {
@@ -435,46 +315,6 @@
           "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
           "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
         }
-      },
-      "calistung": {
-        "baca": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Ananda MUHAMMAD NABIL ARROFI mulai lancar membaca suku kata dan kata sederhana (2–3 suku kata) dengan arahan ringan serta bantuan gambar.",
-          "latihanRumah": "Latih membaca 5–10 kata bergambar atau 2 kalimat pendek setiap malam selama 10 menit sambil memberi pujian."
-        },
-        "tulis": {
-          "stage": 3,
-          "level": "BM",
-          "catatan": "Mampu menyalin huruf, kata sederhana, dan menuliskan namanya sendiri dengan rapi apabila diberi contoh tulisan yang jelas.",
-          "latihanRumah": "Biasakan menyalin 3–5 kata benda di sekitar rumah di buku bergaris dengan posisi duduk dan pegang pensil yang nyaman."
-        },
-        "hitung": {
-          "stage": 3,
-          "level": "BP",
-          "catatan": "Mengenal bilangan dasar dan mulai mampu menjumlahkan serta mengurangkan bilangan kecil menggunakan benda konkret atau jari.",
-          "latihanRumah": "Ajak berhitung santai memakai benda nyata (kelereng, buah, stik es krim, atau uang mainan) untuk penjumlahan 1–20."
-        },
-        "logs": [
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Membaca",
-            "materi": "Membaca kata sederhana 2 suku kata bergambar",
-            "hasil": "Mampu mengeja dan membaca dengan arahan singkat; antusias mencoba."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Menulis",
-            "materi": "Menyalin nama lengkap dan 5 kata benda",
-            "hasil": "Tulisan cukup terbaca, perlu pengingat spasi antar kata."
-          },
-          {
-            "tanggal": "2026-12-08",
-            "bidang": "Berhitung",
-            "materi": "Penjumlahan 1–20 menggunakan benda konkret",
-            "hasil": "Berhasil menyelesaikan soal bertahap bersama pendampingan guru."
-          }
-        ]
       }
     }
   }
