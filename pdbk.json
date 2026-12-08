@@ -1,0 +1,321 @@
+{
+  "updatedAt": "2026-12-08",
+  "students": {
+    "3a_10": {
+      "active": true,
+      "program": "Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD",
+      "catatanWali": "Ananda BARRY ACHMAD ZAEN menunjukkan semangat dan kemauan belajar yang baik di Kelas 3A. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.",
+      "rekomendasiRumah": "Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.",
+      "aspek": [
+        {
+          "id": "komunikasi",
+          "nama": "Komunikasi & Interaksi Sosial",
+          "level": "BM",
+          "deskripsi": "Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."
+        },
+        {
+          "id": "fokus",
+          "nama": "Fokus & Perhatian Belajar",
+          "level": "BP",
+          "deskripsi": "Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."
+        },
+        {
+          "id": "motorik",
+          "nama": "Motorik Halus & Literasi Fungsional",
+          "level": "BM",
+          "deskripsi": "Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."
+        },
+        {
+          "id": "mandiri",
+          "nama": "Kemandirian & Bina Diri",
+          "level": "M",
+          "deskripsi": "Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."
+        }
+      ],
+      "mapel": {
+        "pp": {
+          "level": "BM",
+          "deskripsi": "Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.",
+          "saran": "Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."
+        },
+        "bindo": {
+          "level": "BM",
+          "deskripsi": "Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.",
+          "saran": "Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."
+        },
+        "mtk": {
+          "level": "BP",
+          "deskripsi": "Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.",
+          "saran": "Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."
+        },
+        "ipas": {
+          "level": "BM",
+          "deskripsi": "Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.",
+          "saran": "Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."
+        },
+        "seni": {
+          "level": "M",
+          "deskripsi": "Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.",
+          "saran": "Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."
+        },
+        "bing": {
+          "level": "BP",
+          "deskripsi": "Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.",
+          "saran": "Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."
+        },
+        "plbj": {
+          "level": "BM",
+          "deskripsi": "Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.",
+          "saran": "Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."
+        },
+        "pai": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.",
+          "saran": "Terus biasakan doa harian dan akhlak mulia di rumah."
+        },
+        "pjok": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
+          "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
+        }
+      }
+    },
+    "3b_15": {
+      "active": true,
+      "program": "Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD",
+      "catatanWali": "Ananda MOCHAMMAD ALVINO menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.",
+      "rekomendasiRumah": "Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.",
+      "aspek": [
+        {
+          "id": "komunikasi",
+          "nama": "Komunikasi & Interaksi Sosial",
+          "level": "BM",
+          "deskripsi": "Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."
+        },
+        {
+          "id": "fokus",
+          "nama": "Fokus & Perhatian Belajar",
+          "level": "BP",
+          "deskripsi": "Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."
+        },
+        {
+          "id": "motorik",
+          "nama": "Motorik Halus & Literasi Fungsional",
+          "level": "BM",
+          "deskripsi": "Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."
+        },
+        {
+          "id": "mandiri",
+          "nama": "Kemandirian & Bina Diri",
+          "level": "M",
+          "deskripsi": "Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."
+        }
+      ],
+      "mapel": {
+        "pp": {
+          "level": "BM",
+          "deskripsi": "Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.",
+          "saran": "Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."
+        },
+        "bindo": {
+          "level": "BM",
+          "deskripsi": "Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.",
+          "saran": "Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."
+        },
+        "mtk": {
+          "level": "BP",
+          "deskripsi": "Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.",
+          "saran": "Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."
+        },
+        "ipas": {
+          "level": "BM",
+          "deskripsi": "Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.",
+          "saran": "Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."
+        },
+        "seni": {
+          "level": "M",
+          "deskripsi": "Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.",
+          "saran": "Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."
+        },
+        "bing": {
+          "level": "BP",
+          "deskripsi": "Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.",
+          "saran": "Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."
+        },
+        "plbj": {
+          "level": "BM",
+          "deskripsi": "Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.",
+          "saran": "Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."
+        },
+        "pai": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.",
+          "saran": "Terus biasakan doa harian dan akhlak mulia di rumah."
+        },
+        "pjok": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
+          "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
+        }
+      }
+    },
+    "3b_16": {
+      "active": true,
+      "program": "Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD",
+      "catatanWali": "Ananda MUHAMMAD ALFARIZI menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.",
+      "rekomendasiRumah": "Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.",
+      "aspek": [
+        {
+          "id": "komunikasi",
+          "nama": "Komunikasi & Interaksi Sosial",
+          "level": "BM",
+          "deskripsi": "Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."
+        },
+        {
+          "id": "fokus",
+          "nama": "Fokus & Perhatian Belajar",
+          "level": "BP",
+          "deskripsi": "Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."
+        },
+        {
+          "id": "motorik",
+          "nama": "Motorik Halus & Literasi Fungsional",
+          "level": "BM",
+          "deskripsi": "Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."
+        },
+        {
+          "id": "mandiri",
+          "nama": "Kemandirian & Bina Diri",
+          "level": "M",
+          "deskripsi": "Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."
+        }
+      ],
+      "mapel": {
+        "pp": {
+          "level": "BM",
+          "deskripsi": "Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.",
+          "saran": "Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."
+        },
+        "bindo": {
+          "level": "BM",
+          "deskripsi": "Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.",
+          "saran": "Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."
+        },
+        "mtk": {
+          "level": "BP",
+          "deskripsi": "Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.",
+          "saran": "Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."
+        },
+        "ipas": {
+          "level": "BM",
+          "deskripsi": "Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.",
+          "saran": "Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."
+        },
+        "seni": {
+          "level": "M",
+          "deskripsi": "Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.",
+          "saran": "Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."
+        },
+        "bing": {
+          "level": "BP",
+          "deskripsi": "Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.",
+          "saran": "Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."
+        },
+        "plbj": {
+          "level": "BM",
+          "deskripsi": "Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.",
+          "saran": "Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."
+        },
+        "pai": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.",
+          "saran": "Terus biasakan doa harian dan akhlak mulia di rumah."
+        },
+        "pjok": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
+          "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
+        }
+      }
+    },
+    "3b_20": {
+      "active": true,
+      "program": "Program Pembelajaran Individual (PPI) — Pendidikan Inklusif SD",
+      "catatanWali": "Ananda MUHAMMAD NABIL ARROFI menunjukkan semangat dan kemauan belajar yang baik di Kelas 3B. Penilaian dilaksanakan secara adaptif sesuai kemampuan fungsional dan tahapan perkembangan individual ananda. Kerja sama pendampingan yang hangat antara guru dan orang tua sangat membantu kemajuan ananda.",
+      "rekomendasiRumah": "Berikan instruksi singkat satu per satu, apresiasi setiap usaha kecil ananda, serta latih kebiasaan membaca/berhitung fungsional selama 10–15 menit sehari dalam suasana santai.",
+      "aspek": [
+        {
+          "id": "komunikasi",
+          "nama": "Komunikasi & Interaksi Sosial",
+          "level": "BM",
+          "deskripsi": "Mampu merespons sapaan, berinteraksi dengan teman sebaya, dan menyampaikan kebutuhan sederhana dengan arahan singkat."
+        },
+        {
+          "id": "fokus",
+          "nama": "Fokus & Perhatian Belajar",
+          "level": "BP",
+          "deskripsi": "Memerlukan pengingat singkat dan jeda terarah agar tetap fokus menyelesaikan kegiatan belajar bertahap."
+        },
+        {
+          "id": "motorik",
+          "nama": "Motorik Halus & Literasi Fungsional",
+          "level": "BM",
+          "deskripsi": "Mampu menyalin huruf/kata sederhana dan mengenal gambar kontekstual dengan pendampingan ringan."
+        },
+        {
+          "id": "mandiri",
+          "nama": "Kemandirian & Bina Diri",
+          "level": "M",
+          "deskripsi": "Mampu menjaga perlengkapan belajar, mengikuti rutinitas kelas, dan mematuhi kesepakatan kelas dengan baik."
+        }
+      ],
+      "mapel": {
+        "pp": {
+          "level": "BM",
+          "deskripsi": "Mengenal aturan sederhana di sekolah dan rumah serta menunjukkan sikap sopan santun dengan arahan singkat.",
+          "saran": "Biasakan praktik antre, berbagi, dan membantu tugas ringan di rumah."
+        },
+        "bindo": {
+          "level": "BM",
+          "deskripsi": "Mampu menyimak cerita bergambar dan menjawab pertanyaan sederhana secara lisan atau tertulis bertahap.",
+          "saran": "Bacakan cerita pendek bergambar lalu ajak ananda menceritakan kembali dengan bahasanya."
+        },
+        "mtk": {
+          "level": "BP",
+          "deskripsi": "Mengenal bilangan dasar dan operasi hitung sederhana dengan bantuan benda konkret atau gambar.",
+          "saran": "Latih berhitung menggunakan benda nyata sehari-hari (buah, kancing, uang mainan)."
+        },
+        "ipas": {
+          "level": "BM",
+          "deskripsi": "Mampu mengenali makhluk hidup, benda di sekitar, dan kebiasaan hemat energi melalui pengamatan gambar.",
+          "saran": "Ajak ananda mengamati tanaman, hewan, dan benda di lingkungan rumah."
+        },
+        "seni": {
+          "level": "M",
+          "deskripsi": "Antusias mengikuti kegiatan menggambar, mewarnai, dan mengenal bentuk/tekstur sederhana secara kreatif.",
+          "saran": "Sediakan buku gambar dan alat warna untuk melatih motorik halus dan ekspresi diri."
+        },
+        "bing": {
+          "level": "BP",
+          "deskripsi": "Mulai mengenal kosakata sederhana bahasa Inggris tentang makanan, minuman, dan hobi dengan bantuan gambar.",
+          "saran": "Kenalkan 2–3 kosakata gambar sederhana sambil bermain di rumah."
+        },
+        "plbj": {
+          "level": "BM",
+          "deskripsi": "Mengenal lagu daerah, makanan khas, dan permainan tradisional Jakarta melalui kegiatan interaktif.",
+          "saran": "Kenalkan budaya sekitar dan permainan tradisional bersama keluarga."
+        },
+        "pai": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran Pendidikan Agama Islam.",
+          "saran": "Terus biasakan doa harian dan akhlak mulia di rumah."
+        },
+        "pjok": {
+          "level": "WAIT",
+          "deskripsi": "Menunggu laporan perkembangan adaptif dari guru mata pelajaran PJOK.",
+          "saran": "Ajak ananda bermain gerak ringan untuk melatih motorik kasar."
+        }
+      }
+    }
+  }
+}
