@@ -1,4 +1,9 @@
 {
+  "portalClosed": false,
+  "closedMessage": "Portal Orang Tua sedang ditutup sementara oleh Wali Kelas untuk proses verifikasi nilai. Silakan cek kembali beberapa saat lagi.",
+  "showSoal": true,
+  "showAnalisis": true,
+  "showKeys": true,
   "kelas_3a": [],
   "kelas_3b": []
 }
