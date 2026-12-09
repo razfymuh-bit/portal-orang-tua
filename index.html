@@ -2091,18 +2091,11 @@ function renderDashboard(st) {
             ${sub.needsWork.length ? `<ul>${sub.needsWork.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div style="color:var(--success);">Sangat baik! Semua materi utama sudah dikuasai dengan baik.</div>'}
           </div>
         </div>
-        ${(() => {
-          const hideAK = isAnalisisKeysLockedForStudent(st, sub.id);
-          const allowAn = ACTIVE_LOCKS.showAnalisis && !hideAK;
-          const allowKy = ACTIVE_LOCKS.showKeys && !hideAK;
-          if (!allowAn && !ACTIVE_LOCKS.showSoal && !hideAK) return '';
-          return `
+        ${(ACTIVE_LOCKS.showAnalisis || ACTIVE_LOCKS.showSoal) ? `
         <div class="sub-action-bar no-print">
-          ${allowAn ? `<button type="button" class="btn-sub-primary" onclick="openParentSubDetail('${sub.id}','analisis')">${allowKy ? '🔍 Analisis Jawaban &amp; Kunci' : '🔍 Analisis Jawaban Siswa'} (${sub.qCount} Soal)</button>` : ''}
+          ${ACTIVE_LOCKS.showAnalisis ? `<button type="button" class="btn-sub-primary" onclick="openParentSubDetail('${sub.id}','analisis')">${ACTIVE_LOCKS.showKeys ? '🔍 Analisis Jawaban &amp; Kunci' : '🔍 Analisis Jawaban Siswa'} (${sub.qCount} Soal)</button>` : ''}
           ${ACTIVE_LOCKS.showSoal ? `<button type="button" class="btn-sub-outline" onclick="openParentSubDetail('${sub.id}','soal')">📄 Lihat Tampilan Soal</button>` : ''}
-          ${hideAK ? `<span style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:12px;font-weight:700;">🔒 Analisis jawaban &amp; kunci dikunci oleh Pak Razfy</span>` : ''}
-        </div>`;
-        })()}
+        </div>` : ''}
       `;
 
     return `
@@ -2151,6 +2144,7 @@ function openParentSubDetail(subId, initialTab) {
   if (!sub || !bank) return;
 
   const hideAK = isAnalisisKeysLockedForStudent(CURRENT_STUDENT, subId);
+  if (hideAK && initialTab === 'analisis') return; // Tetap tampil seperti biasa, namun tidak bisa diakses saat diklik
   const canAnalisis = !!(sub.graded && ACTIVE_LOCKS.showAnalisis && !hideAK);
   const canKeys = !!(ACTIVE_LOCKS.showKeys && !hideAK);
   const canSoal = !!ACTIVE_LOCKS.showSoal;
@@ -2168,11 +2162,11 @@ function openParentSubDetail(subId, initialTab) {
   document.getElementById('qaModalTitle').textContent = (sub.icon || '📘') + ' ' + sub.name + ' — ' + CURRENT_STUDENT.name;
   document.getElementById('qaModalSub').textContent = CURRENT_STUDENT.className + ' • ' + (sub.graded ? ('Skor ' + sub.score + '/' + sub.max + ' poin • Nilai ' + sub.nilai.toFixed(1) + (sub.tuntas ? ' (Tuntas)' : ' (Perlu Bimbingan)')) : 'Belum Dinilai • ' + bank.questions.length + ' Soal');
 
-  document.getElementById('qaTabAnalisis').style.display = canAnalisis ? '' : 'none';
-  document.getElementById('qaTabAnalisis').textContent = canKeys ? '🔍 Analisis Jawaban & Kunci' : '🔍 Analisis Jawaban';
+  document.getElementById('qaTabAnalisis').style.display = (sub.graded && ACTIVE_LOCKS.showAnalisis) ? '' : 'none';
+  document.getElementById('qaTabAnalisis').textContent = ACTIVE_LOCKS.showKeys ? '🔍 Analisis Jawaban & Kunci' : '🔍 Analisis Jawaban';
   document.getElementById('qaTabSoal').style.display = canSoal ? '' : 'none';
   const printBtn = document.getElementById('qaPrintBtn');
-  if (printBtn) printBtn.style.display = hideAK ? 'none' : '';
+  if (printBtn) printBtn.style.display = '';
   document.getElementById('qaModalBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
   renderParentSubModal();
@@ -2312,8 +2306,8 @@ function renderParentSubModal() {
           <strong>📄 Naskah &amp; Daftar Soal ${esc(sub.name)} (${qs.length} Soal • Total ${sub.max} Poin)</strong><br>
           Bapak/Ibu dapat menggunakan soal ini untuk <strong>latihan belajar ulang bersama ananda di rumah</strong>.
         </div>
-        ${allowKeys ? `<button type="button" class="btn-sub-outline" onclick="toggleSoalKeys()">
-          ${QA_STATE.showSoalKeys ? '🙈 Sembunyikan Kunci Jawaban' : '👁️ Tampilkan Kunci Jawaban'}
+        ${ACTIVE_LOCKS.showKeys ? `<button type="button" class="btn-sub-outline" onclick="toggleSoalKeys()">
+          ${(allowKeys && QA_STATE.showSoalKeys) ? '🙈 Sembunyikan Kunci Jawaban' : '👁️ Tampilkan Kunci Jawaban'}
         </button>` : '<span class="qa-type-pill">🔒 Kunci disembunyikan sementara oleh Guru</span>'}
       </div>
 
