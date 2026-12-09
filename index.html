@@ -1568,6 +1568,29 @@ function mergeLocks(src, overrideFlags = false) {
       ACTIVE_LOCKS[cid] = Array.from(set);
     }
   });
+  if (src.hideAnalisisKeys && typeof src.hideAnalisisKeys === 'object') {
+    if (!ACTIVE_LOCKS.hideAnalisisKeys || overrideFlags) ACTIVE_LOCKS.hideAnalisisKeys = {};
+    Object.keys(src.hideAnalisisKeys).forEach(sid => {
+      const arr = Array.isArray(src.hideAnalisisKeys[sid]) ? src.hideAnalisisKeys[sid] : [];
+      const set = new Set([...(ACTIVE_LOCKS.hideAnalisisKeys[sid] || []), ...arr]);
+      ACTIVE_LOCKS.hideAnalisisKeys[sid] = Array.from(set);
+    });
+  }
+}
+
+const DEFAULT_HIDE_ANALISIS_KEYS = {
+  '3a_28': ['mtk'],
+  '3b_09': ['mtk'],
+  '3b_14': ['mtk']
+};
+
+function isAnalisisKeysLockedForStudent(st, subId) {
+  if (!st || !subId) return false;
+  const map = (ACTIVE_LOCKS && ACTIVE_LOCKS.hideAnalisisKeys && typeof ACTIVE_LOCKS.hideAnalisisKeys === 'object')
+    ? ACTIVE_LOCKS.hideAnalisisKeys
+    : DEFAULT_HIDE_ANALISIS_KEYS;
+  const arr = map[st.id];
+  return Array.isArray(arr) && arr.includes(subId);
 }
 
 function getLockedSetForStudent(st) {
@@ -2068,11 +2091,18 @@ function renderDashboard(st) {
             ${sub.needsWork.length ? `<ul>${sub.needsWork.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div style="color:var(--success);">Sangat baik! Semua materi utama sudah dikuasai dengan baik.</div>'}
           </div>
         </div>
-        ${(ACTIVE_LOCKS.showAnalisis || ACTIVE_LOCKS.showSoal) ? `
+        ${(() => {
+          const hideAK = isAnalisisKeysLockedForStudent(st, sub.id);
+          const allowAn = ACTIVE_LOCKS.showAnalisis && !hideAK;
+          const allowKy = ACTIVE_LOCKS.showKeys && !hideAK;
+          if (!allowAn && !ACTIVE_LOCKS.showSoal && !hideAK) return '';
+          return `
         <div class="sub-action-bar no-print">
-          ${ACTIVE_LOCKS.showAnalisis ? `<button type="button" class="btn-sub-primary" onclick="openParentSubDetail('${sub.id}','analisis')">${ACTIVE_LOCKS.showKeys ? '🔍 Analisis Jawaban &amp; Kunci' : '🔍 Analisis Jawaban Siswa'} (${sub.qCount} Soal)</button>` : ''}
+          ${allowAn ? `<button type="button" class="btn-sub-primary" onclick="openParentSubDetail('${sub.id}','analisis')">${allowKy ? '🔍 Analisis Jawaban &amp; Kunci' : '🔍 Analisis Jawaban Siswa'} (${sub.qCount} Soal)</button>` : ''}
           ${ACTIVE_LOCKS.showSoal ? `<button type="button" class="btn-sub-outline" onclick="openParentSubDetail('${sub.id}','soal')">📄 Lihat Tampilan Soal</button>` : ''}
-        </div>` : ''}
+          ${hideAK ? `<span style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:12px;font-weight:700;">🔒 Analisis jawaban &amp; kunci dikunci oleh Pak Razfy</span>` : ''}
+        </div>`;
+        })()}
       `;
 
     return `
@@ -2120,7 +2150,9 @@ function openParentSubDetail(subId, initialTab) {
   const bank = QUESTION_BANKS[subId];
   if (!sub || !bank) return;
 
-  const canAnalisis = !!(sub.graded && ACTIVE_LOCKS.showAnalisis);
+  const hideAK = isAnalisisKeysLockedForStudent(CURRENT_STUDENT, subId);
+  const canAnalisis = !!(sub.graded && ACTIVE_LOCKS.showAnalisis && !hideAK);
+  const canKeys = !!(ACTIVE_LOCKS.showKeys && !hideAK);
   const canSoal = !!ACTIVE_LOCKS.showSoal;
   if (!canAnalisis && !canSoal) return;
 
@@ -2137,8 +2169,10 @@ function openParentSubDetail(subId, initialTab) {
   document.getElementById('qaModalSub').textContent = CURRENT_STUDENT.className + ' • ' + (sub.graded ? ('Skor ' + sub.score + '/' + sub.max + ' poin • Nilai ' + sub.nilai.toFixed(1) + (sub.tuntas ? ' (Tuntas)' : ' (Perlu Bimbingan)')) : 'Belum Dinilai • ' + bank.questions.length + ' Soal');
 
   document.getElementById('qaTabAnalisis').style.display = canAnalisis ? '' : 'none';
-  document.getElementById('qaTabAnalisis').textContent = ACTIVE_LOCKS.showKeys ? '🔍 Analisis Jawaban & Kunci' : '🔍 Analisis Jawaban';
+  document.getElementById('qaTabAnalisis').textContent = canKeys ? '🔍 Analisis Jawaban & Kunci' : '🔍 Analisis Jawaban';
   document.getElementById('qaTabSoal').style.display = canSoal ? '' : 'none';
+  const printBtn = document.getElementById('qaPrintBtn');
+  if (printBtn) printBtn.style.display = hideAK ? 'none' : '';
   document.getElementById('qaModalBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
   renderParentSubModal();
@@ -2150,6 +2184,7 @@ function closeParentSubDetail() {
 }
 
 function switchQaTab(tab) {
+  if (tab === 'analisis' && isAnalisisKeysLockedForStudent(CURRENT_STUDENT, QA_STATE.subId)) return;
   QA_STATE.tab = tab;
   renderParentSubModal();
 }
@@ -2160,6 +2195,10 @@ function setQaFilter(f) {
 }
 
 function toggleSoalKeys() {
+  if (isAnalisisKeysLockedForStudent(CURRENT_STUDENT, QA_STATE.subId)) {
+    QA_STATE.showSoalKeys = false;
+    return;
+  }
   QA_STATE.showSoalKeys = !QA_STATE.showSoalKeys;
   renderParentSubModal();
 }
@@ -2183,11 +2222,16 @@ function renderParentSubModal() {
   document.getElementById('qaTabSoal').classList.toggle('active', QA_STATE.tab === 'soal');
   const body = document.getElementById('qaModalBody');
 
+  const hideAK = isAnalisisKeysLockedForStudent(CURRENT_STUDENT, QA_STATE.subId);
+  const allowKeys = !!(ACTIVE_LOCKS.showKeys && !hideAK);
+  if (hideAK && QA_STATE.tab === 'analisis') QA_STATE.tab = 'soal';
+  if (hideAK) QA_STATE.showSoalKeys = false;
+
   const qs = bank.questions || [];
   const scMap = sub.sc || {};
   const ansMap = sub.ans || {};
 
-  if (QA_STATE.tab === 'analisis' && sub.graded) {
+  if (QA_STATE.tab === 'analisis' && sub.graded && !hideAK) {
     let cntFull = 0, cntPart = 0, cntZero = 0, cntEmpty = 0;
     const items = qs.map(q => {
       const qk = String(q.no);
@@ -2268,7 +2312,7 @@ function renderParentSubModal() {
           <strong>📄 Naskah &amp; Daftar Soal ${esc(sub.name)} (${qs.length} Soal • Total ${sub.max} Poin)</strong><br>
           Bapak/Ibu dapat menggunakan soal ini untuk <strong>latihan belajar ulang bersama ananda di rumah</strong>.
         </div>
-        ${ACTIVE_LOCKS.showKeys ? `<button type="button" class="btn-sub-outline" onclick="toggleSoalKeys()">
+        ${allowKeys ? `<button type="button" class="btn-sub-outline" onclick="toggleSoalKeys()">
           ${QA_STATE.showSoalKeys ? '🙈 Sembunyikan Kunci Jawaban' : '👁️ Tampilkan Kunci Jawaban'}
         </button>` : '<span class="qa-type-pill">🔒 Kunci disembunyikan sementara oleh Guru</span>'}
       </div>
@@ -2285,7 +2329,7 @@ function renderParentSubModal() {
           </div>
           <div class="qa-q-text">${esc(q.text || q.short)}</div>
           ${q.indicator ? `<div class="qa-q-ind">🎯 Indikator: ${esc(q.indicator)}</div>` : ''}
-          ${(ACTIVE_LOCKS.showKeys && QA_STATE.showSoalKeys) ? `
+          ${(allowKeys && QA_STATE.showSoalKeys) ? `
             <div class="qa-box key-box" style="margin-top:8px;">
               <div class="qa-box-lbl">🔑 Kunci Jawaban</div>
               <div class="qa-box-val">${esc(q.key || '-')}</div>
@@ -2300,6 +2344,7 @@ function renderParentSubModal() {
 
 function printParentSubAnalysis() {
   if (!CURRENT_STUDENT || !QA_STATE.subId) return;
+  if (isAnalisisKeysLockedForStudent(CURRENT_STUDENT, QA_STATE.subId)) return;
   const sub = CURRENT_STUDENT.subjects.find(s => s.id === QA_STATE.subId);
   const bank = QUESTION_BANKS[QA_STATE.subId];
   if (!sub || !bank) return;
