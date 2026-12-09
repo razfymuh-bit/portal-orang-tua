@@ -9,5 +9,16 @@
   ],
   "kelas_3b": [
     "pjok"
-  ]
+  ],
+  "hideAnalisisKeys": {
+    "3a_28": [
+      "mtk"
+    ],
+    "3b_09": [
+      "mtk"
+    ],
+    "3b_14": [
+      "mtk"
+    ]
+  }
 }
