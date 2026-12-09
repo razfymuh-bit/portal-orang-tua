@@ -5,11 +5,9 @@
   "showAnalisis": true,
   "showKeys": true,
   "kelas_3a": [
-    "seni",
     "pjok"
   ],
   "kelas_3b": [
-    "pjok",
-    "seni"
+    "pjok"
   ]
 }
