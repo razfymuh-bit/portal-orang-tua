@@ -1635,6 +1635,181 @@ async function loadParentLocks() {
   applyPortalClosedUI();
 }
 
+const BASE_PARENT_DATA_JSON = JSON.stringify(PARENT_DATA);
+const BASE_QUESTION_BANKS_JSON = JSON.stringify(QUESTION_BANKS);
+
+function recomputeParentSubFromScores(sub, bank) {
+  if (!bank || !Array.isArray(bank.questions) || !bank.questions.length || !sub.sc) return;
+  let total = 0;
+  let maxTotal = 0;
+  const byTypeMap = {};
+  const typeOrder = [];
+  const topicPerf = {};
+
+  bank.questions.forEach(q => {
+    const qk = String(q.no);
+    const qMax = Math.max(1, Number(q.max) || 1);
+    const val = Number(sub.sc[qk] || 0);
+    total += val;
+    maxTotal += qMax;
+    if (!byTypeMap[q.type]) {
+      byTypeMap[q.type] = { type: q.type, earned: 0, max: 0, count: 0 };
+      typeOrder.push(q.type);
+    }
+    byTypeMap[q.type].earned += val;
+    byTypeMap[q.type].max += qMax;
+    byTypeMap[q.type].count += 1;
+
+    const tp = q.topic || 'Umum';
+    if (!topicPerf[tp]) topicPerf[tp] = { earned: 0, max: 0 };
+    topicPerf[tp].earned += val;
+    topicPerf[tp].max += qMax;
+  });
+
+  const kkm = Number(sub.kkm) || 70;
+  sub.score = Math.round(total * 10) / 10;
+  sub.max = maxTotal;
+  sub.nilai = maxTotal > 0 ? Math.round((sub.score / maxTotal) * 1000) / 10 : 0;
+  sub.tuntas = sub.nilai >= kkm;
+  sub.graded = true;
+  sub.guruMapel = false;
+  sub.qCount = bank.questions.length;
+  sub.byType = typeOrder.map(t => ({
+    ...byTypeMap[t],
+    earned: Math.round(byTypeMap[t].earned * 10) / 10
+  }));
+
+  const strengths = [];
+  const needsWork = [];
+  Object.keys(topicPerf).forEach(tp => {
+    const p = topicPerf[tp];
+    const ratio = p.max ? (p.earned / p.max) : 0;
+    if (ratio >= 0.85 && strengths.length < 3) strengths.push(tp);
+    else if (ratio < 0.5 && needsWork.length < 3) needsWork.push(tp);
+  });
+  sub.strengths = strengths;
+  sub.needsWork = needsWork;
+}
+
+function applyLiveScoresToParentData(liveData) {
+  if (!liveData || typeof liveData !== 'object') return;
+  // Reset to clean embedded baseline so repeated calls are 100% idempotent
+  const freshBanks = JSON.parse(BASE_QUESTION_BANKS_JSON);
+  Object.keys(QUESTION_BANKS).forEach(k => delete QUESTION_BANKS[k]);
+  Object.assign(QUESTION_BANKS, freshBanks);
+
+  const freshData = JSON.parse(BASE_PARENT_DATA_JSON);
+  PARENT_DATA.length = 0;
+  freshData.forEach(s => PARENT_DATA.push(s));
+
+  // 1. Apply bankOverrides (weight/key changes)
+  const bankChangedSubs = new Set();
+  if (liveData.bankOverrides && typeof liveData.bankOverrides === 'object') {
+    Object.keys(liveData.bankOverrides).forEach(subId => {
+      const bank = QUESTION_BANKS[subId];
+      if (!bank || !Array.isArray(bank.questions)) return;
+      const oMap = liveData.bankOverrides[subId] || {};
+      bank.questions.forEach(q => {
+        const ov = oMap[String(q.no)];
+        if (ov) {
+          if (ov.max) q.max = Number(ov.max);
+          if (ov.key !== undefined) q.key = String(ov.key);
+          bankChangedSubs.add(subId);
+        }
+      });
+    });
+  }
+
+  // 2. Apply per-student PSAS scores/answers & manual SAS overrides
+  PARENT_DATA.forEach(st => {
+    const cid = st.id.startsWith('3a_') ? 'kelas_3a' : 'kelas_3b';
+    const clsPsas = (liveData.psas && liveData.psas[cid]) || {};
+    const clsSas = (liveData.sasOverrides && liveData.sasOverrides[cid]) || {};
+
+    st.subjects.forEach(sub => {
+      const liveSub = clsPsas[sub.id];
+      let touched = false;
+      if (liveSub && typeof liveSub === 'object') {
+        if (typeof liveSub.kkm === 'number') {
+          sub.kkm = liveSub.kkm;
+          touched = true;
+        }
+        if (liveSub.answers && Object.prototype.hasOwnProperty.call(liveSub.answers, st.id)) {
+          const newAns = liveSub.answers[st.id];
+          sub.ans = (newAns && typeof newAns === 'object') ? newAns : {};
+        }
+        if (liveSub.scores && Object.prototype.hasOwnProperty.call(liveSub.scores, st.id)) {
+          const newSc = liveSub.scores[st.id];
+          if (newSc === null || (typeof newSc === 'object' && Object.keys(newSc).length === 0)) {
+            sub.graded = false;
+            sub.score = null;
+            sub.nilai = null;
+            sub.tuntas = false;
+            sub.sc = {};
+            sub.byType = [];
+            sub.strengths = [];
+            sub.needsWork = [];
+          } else if (typeof newSc === 'object') {
+            sub.sc = newSc;
+            recomputeParentSubFromScores(sub, QUESTION_BANKS[sub.id]);
+          }
+          touched = false; // already recomputed
+        }
+      }
+      if ((touched || bankChangedSubs.has(sub.id)) && sub.graded && sub.sc && QUESTION_BANKS[sub.id]) {
+        recomputeParentSubFromScores(sub, QUESTION_BANKS[sub.id]);
+      }
+
+      const sasMap = clsSas[sub.id];
+      if (sasMap && Object.prototype.hasOwnProperty.call(sasMap, st.id)) {
+        const ovVal = Number(sasMap[st.id]);
+        if (!isNaN(ovVal)) {
+          sub.nilai = Math.round(ovVal * 10) / 10;
+          sub.graded = true;
+          sub.guruMapel = false;
+          sub.tuntas = sub.nilai >= (Number(sub.kkm) || 70);
+          sub.nilaiOverride = true;
+        }
+      }
+    });
+
+    const gradedList = st.subjects.filter(s => s.graded && typeof s.nilai === 'number');
+    st.gradedSubs = gradedList.length;
+    st.tuntasSubs = gradedList.filter(s => s.tuntas).length;
+    st.avg = gradedList.length
+      ? Math.round((gradedList.reduce((acc, s) => acc + s.nilai, 0) / gradedList.length) * 10) / 10
+      : 0;
+  });
+}
+
+async function loadParentScores() {
+  let loaded = false;
+  try {
+    const apiResp = await fetch('https://api.github.com/repos/razfymuh-bit/portal-orang-tua/contents/scores.json?t=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (apiResp.ok) {
+      const meta = await apiResp.json();
+      if (meta && meta.content) {
+        const decoded = decodeURIComponent(escape(atob(meta.content.replace(/\s+/g, ''))));
+        const j = JSON.parse(decoded);
+        applyLiveScoresToParentData(j);
+        loaded = true;
+      }
+    }
+  } catch (e) {}
+  if (!loaded) {
+    try {
+      const resp = await fetch('./scores.json?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const j = await resp.json();
+        applyLiveScoresToParentData(j);
+      }
+    } catch (e) {}
+  }
+}
+
 document.getElementById('loginLogoImg').src = SCHOOL_LOGO;
 document.getElementById('topLogoImg').src = SCHOOL_LOGO;
 document.getElementById('printLogoImg').src = SCHOOL_LOGO;
@@ -1713,7 +1888,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     return showError('Tanggal Lahir tidak sesuai dengan data siswa. Silakan periksa kembali Tanggal, Bulan, dan Tahun lahir ananda.');
   }
 
-  await Promise.all([loadParentLocks(), loadPdbkData()]);
+  await Promise.all([loadParentLocks(), loadPdbkData(), loadParentScores()]);
   if (ACTIVE_LOCKS.portalClosed) {
     return showError(ACTIVE_LOCKS.closedMessage || 'Portal Orang Tua sedang ditutup sementara oleh Wali Kelas.');
   }
@@ -1907,7 +2082,7 @@ function renderDashboard(st) {
             <div class="sub-icon" style="background:${sub.color}18;color:${sub.color};">${sub.icon}</div>
             <div style="min-width:0;flex:1;">
               <div class="sub-name">${esc(sub.name)}</div>
-              <div class="sub-info" style="${isGuruMapelWait ? 'color:#475569;font-weight:700;' : ''}">${sub.graded ? `Skor: ${sub.score}/${sub.max} poin • ${sub.qCount} soal • Predikat ${pr.grade}` : (isGuruMapelWait ? '⏳ Menunggu nilai dari guru mapel' : `${sub.qCount} soal • Menunggu penilaian`)}</div>
+              <div class="sub-info" style="${isGuruMapelWait ? 'color:#475569;font-weight:700;' : ''}">${sub.graded ? (sub.nilaiOverride ? `Nilai diperbarui oleh Pak Razfy • Predikat ${pr.grade}` : `Skor: ${sub.score}/${sub.max} poin • ${sub.qCount} soal • Predikat ${pr.grade}`) : (isGuruMapelWait ? '⏳ Menunggu nilai dari guru mapel' : `${sub.qCount} soal • Menunggu penilaian`)}</div>
               <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor};"></div></div>
             </div>
           </div>
@@ -2214,7 +2389,7 @@ document.addEventListener('keydown', (e) => {
 
 // Auto-restore session if already logged in during this tab session
 (async function init() {
-  await Promise.all([loadParentLocks(), loadPdbkData()]);
+  await Promise.all([loadParentLocks(), loadPdbkData(), loadParentScores()]);
   const savedId = sessionStorage.getItem(SESSION_KEY);
   if (savedId) {
     const st = PARENT_DATA.find(s => s.id === savedId);
