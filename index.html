@@ -1747,7 +1747,7 @@ function applyLiveScoresToParentData(liveData) {
   PARENT_DATA.forEach(st => {
     const cid = st.id.startsWith('3a_') ? 'kelas_3a' : 'kelas_3b';
     const clsPsas = (liveData.psas && liveData.psas[cid]) || {};
-    const clsSas = (liveData.sasOverrides && liveData.sasOverrides[cid]) || {};
+    const clsSas = (Number(liveData.version) >= 2 && liveData.sasOverrides && liveData.sasOverrides[cid]) || {};
 
     st.subjects.forEach(sub => {
       const liveSub = clsPsas[sub.id];
